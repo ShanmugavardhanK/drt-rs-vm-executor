@@ -25,7 +25,7 @@ use crate::executor_interface::{InstanceConfig, InstanceFromCacheError};
 
 /// Identifies the format. The last byte is the format version: change it whenever the layout
 /// changes, so that entries in the old layout are rejected rather than misread.
-const CACHE_MAGIC: &[u8; 8] = b"drtvmcfg\x01";
+const CACHE_MAGIC: &[u8; 9] = b"drtvmcfg\x01";
 
 const LENGTH_SIZE: usize = 4;
 

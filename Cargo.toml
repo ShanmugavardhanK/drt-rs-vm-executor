@@ -16,3 +16,6 @@ members = [
 # for local builds and CI. Required by dharitri-vm-executor-wasmer, which
 # cannot set the path directly without breaking external consumers.
 dharitri-vm-executor = { path = "vm-executor" }
+
+[patch."https://github.com/multiversx/wasm-tools"]
+wasmparser = { git = "https://github.com/DharitriCore/wasm-tools", rev = "90d489e90781320bdb6cffcb0a796138242c5a18" }

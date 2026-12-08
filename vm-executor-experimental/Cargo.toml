@@ -29,5 +29,5 @@ wasmer-types = "6.1"
 
 log = "0.4"
 loupe = "0.1.3"
-rc-new-cyclic-fallible = "1.0.0"
+rc-new-cyclic-fallible = { git = "https://github.com/DharitriCore/drt-rs-rc-new-cyclic-fallible", rev = "220e6f084cacfd8bf24af892e757317ed2d1b445" }
 thiserror = "2.0"

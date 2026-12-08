@@ -1,6 +1,6 @@
 [package]
 name = "dharitri-vm-executor"
-version = "0.5.1"
+version = "0.5.2"
 edition = "2024"
 
 authors = ["Dharitri <contact@dharitri.org>"]

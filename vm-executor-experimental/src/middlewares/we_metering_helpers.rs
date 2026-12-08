@@ -7,10 +7,6 @@
 use dharitri_vm_executor::OpcodeCost;
 use wasmer::wasmparser::Operator;
 
-pub fn get_local_cost(opcode_cost: &OpcodeCost) -> u32 {
-    opcode_cost.opcode_localallocate
-}
-
 pub fn get_opcode_cost(op: &Operator, opcode_cost: &OpcodeCost) -> Option<u32> {
     match op {
         Operator::Block { .. } => Some(opcode_cost.opcode_block),
@@ -130,11 +126,6 @@ pub fn get_opcode_cost(op: &Operator, opcode_cost: &OpcodeCost) -> Option<u32> {
         Operator::ReturnCall { .. } => Some(opcode_cost.opcode_returncall),
         Operator::ReturnCallIndirect { .. } => Some(opcode_cost.opcode_returncallindirect),
         Operator::Select { .. } => Some(opcode_cost.opcode_select),
-        Operator::TableGet { .. } => Some(opcode_cost.opcode_tableget),
-        Operator::TableGrow { .. } => Some(opcode_cost.opcode_tablegrow),
-        Operator::TableInit { .. } => Some(opcode_cost.opcode_tableinit),
-        Operator::TableSet { .. } => Some(opcode_cost.opcode_tableset),
-        Operator::TableSize { .. } => Some(opcode_cost.opcode_tablesize),
         Operator::Throw { .. } => Some(opcode_cost.opcode_throw),
         Operator::Try { .. } => Some(opcode_cost.opcode_try),
         Operator::TypedSelect { .. } => Some(opcode_cost.opcode_typedselect),

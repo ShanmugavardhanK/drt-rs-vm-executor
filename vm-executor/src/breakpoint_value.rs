@@ -1,9 +1,8 @@
-
 /// Represents the reason why execution of a WASM instance was interrupted.
 ///
 /// Used by the legacy executor interface to communicate breakpoint causes
 /// between the WASM runtime and the high-level VM.
-/// 
+///
 /// TODO: move to wasmer-prod, and hide it from the VM implementation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BreakpointValueLegacy {
@@ -24,6 +23,10 @@ pub enum BreakpointValueLegacy {
 
     /// Stopping due to over-allocation of WASM memory.
     MemoryLimit = 5,
+
+    /// Stopping because the estimated stack frames of the nested wasm calls exceeded the budget
+    /// of the stack model.
+    StackLimit = 6,
 }
 
 impl BreakpointValueLegacy {
@@ -33,7 +36,7 @@ impl BreakpointValueLegacy {
 }
 
 impl TryFrom<u64> for BreakpointValueLegacy {
-    type Error = String;
+    type Error = crate::InstanceRuntimeError;
 
     fn try_from(value: u64) -> Result<Self, Self::Error> {
         match value {
@@ -43,7 +46,8 @@ impl TryFrom<u64> for BreakpointValueLegacy {
             3 => Ok(BreakpointValueLegacy::SignalError),
             4 => Ok(BreakpointValueLegacy::OutOfGas),
             5 => Ok(BreakpointValueLegacy::MemoryLimit),
-            _ => Err("unknown breakpoint".to_string()),
+            6 => Ok(BreakpointValueLegacy::StackLimit),
+            _ => Err(crate::InstanceRuntimeError::UnknownBreakpointValue),
         }
     }
 }

@@ -11,3 +11,12 @@ Cargo.lock
 
 # Personal scripts
 my-*
+
+# Other
+.vscode
+**/.DS_Store
+.claude
+
+# Graphify graph
+graphify-out/
+
